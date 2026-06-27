@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>네... ㅎㅎ</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="네 ㅎㅎ...">
+<meta property="og:description" content="미깡이와 놀기">
+<meta property="og:image" content="https://private-user-images.githubusercontent.com/297461308/614134250-602b43a2-b9a4-4c53-9d45-f39058b6ae90.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3ODI1ODE5MTksIm5iZiI6MTc4MjU4MTYxOSwicGF0aCI6Ii8yOTc0NjEzMDgvNjE0MTM0MjUwLTYwMmI0M2EyLWI5YTQtNGM1My05ZDQ1LWYzOTA1OGI2YWU5MC5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYwNjI3JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MDYyN1QxNzMzMzlaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT1mMzlkMDJhNDY0YmFmZjAzMmMwOTFkOWZhZWI4ZmUwMzQ2MjI0N2Y4MWNkNTU4MjkxZDRlZGVmMGRkYjAwODU5JlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZyZXNwb25zZS1jb250ZW50LXR5cGU9aW1hZ2UlMkZwbmcifQ.kfNxAsTe1pDDXqjAZ1kmnrrQFQWxs2e36N8Jh2JPTH4">
+<link rel="shortcut icon" type="image/x-icon" href="/sticker/미깡이.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<style>
+  @font-face {
+    font-family: 'dhsrmfdlq';
+    src: url('dhsrmfdlq.ttf') format('truetype');
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; background: #FFD6A6; font-family: 'Jua', sans-serif; overflow: hidden; }
+
+  #app {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    height: 100dvh;
+    position: relative; /* 파티클 레이어 기준점 역할 */
+    z-index: 1;
+  }
+
+  /* [추가] 감귤 파티클이 들어갈 최하단 배경 레이어 */
+  #particles-js {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 0; /* 앱의 주요 UI 요소들 뒤로 가도록 설정 */
+    pointer-events: none; /* 파티클 레이어가 클릭이나 드래그를 방해하지 않도록 차단 */
+  }
+
+  /* 상단 타이틀 스타일 */
+  #header-title {
+    text-align: center;
+    font-size: 26px;
+    color: #4a3319;
+    padding-top: 15px;
+    padding-bottom: 5px;
+    flex-shrink: 0;
+  }
+  #inputsub {
+    font-size: 14px;
+    color: #6b4c2d;
+    padding-top: -1px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  /* 슬라이더 영역을 감싸는 컨테이너 (접히는 애니메이션용) */
+  #slider-container {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    margin: 0 14px 10px 14px;
+    position: relative;
+    z-index: 20; 
+  }
+
+  /* 오브젝트 스티커 슬라이더 바 */
+  #slider-bar {
+    display: flex;
+    gap: 12px;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 16px;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    transition: max-height 0.3s ease, padding 0.3s ease, opacity 0.2s ease;
+    max-height: 86px; 
+    opacity: 1;
+  }
+
+  /* 슬라이더가 닫혔을 때의 스타일 */
+  #slider-container.closed #slider-bar {
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* 접기/펴기 화살표 버튼 스타일 */
+  #toggle-slider-btn {
+    align-self: center;
+    width: 36px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.6);
+    border: 2px solid #4a3319;
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-top: -1px; 
+    transition: background 0.2s;
+  }
+  #toggle-slider-btn:active {
+    background: rgba(255, 255, 255, 0.9);
+  }
+  #toggle-slider-btn svg {
+    width: 14px;
+    height: 14px;
+    fill: #4a3319;
+    transition: transform 0.3s ease;
+    transform: rotate(0deg); 
+  }
+
+  /* 닫혔을 때는 화살표가 아래를 향하도록 회전 */
+  #slider-container.closed #toggle-slider-btn svg {
+    transform: rotate(180deg);
+  }
+
+  /* 스티커 등록 상자 */
+  .sticker-box {
+    width: 60px;
+    height: 60px;
+    background: #ffffff;
+    border: 3px solid #000000;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    flex-shrink: 0;
+    user-select: none;
+    touch-action: pan-x; 
+  }
+  .sticker-box img {
+    width: 85%;
+    height: 85%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  #content {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    clip-path: inset(0);
+  }
+  #dog-canvas {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 75%;
+    width: auto;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  /* 화면에 배치된 투명 배경 스티커 기본 스타일 */
+  .placed-sticker {
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    min-width: 35px;
+    min-height: 35px;
+    cursor: move;
+    z-index: 10;
+    touch-action: none;
+    user-select: none;
+    border: 1px solid transparent; 
+    border-radius: 4px;
+    transform-origin: center center;
+  }
+  
+  /* 스티커가 '선택(active)' 되었을 때만 점선 테두리 부여 */
+  .placed-sticker.active {
+    border: 1px dashed #e07a30;
+  }
+
+  .placed-sticker img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  /* 스티커 우측 하단 크기 조절 핸들 (기본 숨김) */
+  .resize-handle {
+    position: absolute;
+    right: -7px;
+    bottom: -7px;
+    width: 16px;
+    height: 16px;
+    background-color: #e07a30;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    cursor: se-resize;
+    z-index: 11;
+    display: none; 
+  }
+
+  /* 선택된 스티커 내부의 핸들만 보여주기 */
+  .placed-sticker.active .resize-handle {
+    display: block;
+  }
+
+  /* 텍스트 위치: 화면 상단에서 1/3 지점 */
+  #neh-text {
+    position: absolute;
+    top: 33.33%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'dhsrmfdlq', sans-serif;
+    /* 폰 화면에서도 기본적으로 크게 보이도록 최소 크기를 40px로 올리고 비율을 조정했습니다 */
+    font-size: clamp(40px, 11vw, 70px);
+    color: #ffffff;
+    -webkit-text-stroke: 4px #000000;
+    paint-order: stroke fill;
+    white-space: nowrap;
+    opacity: 0;
+    z-index: 8;
+    pointer-events: none;
+    transition: opacity 0.15s;
+  }
+  #inputsub a{
+    color: #BA5A5A;
+    text-decoration: underline; /* 언더바 유지 */
+    text-underline-offset: 6px; 
+    cursor: pointer;
+
+  }
+
+  #input-bar {
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+    background: #FFD6A6;
+    gap: 8px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+    position: relative;
+    z-index: 9999;
+  }
+  #text-input {
+    flex: 1;
+    border: 2px solid #c9915a;
+    border-radius: 24px;
+    padding: 10px 16px;
+    font-family: 'Jua', sans-serif;
+    font-size: 16px;
+    background: #fff8f0;
+    outline: none;
+    color: #333;
+    min-height: 44px;
+  }
+  #send-btn {
+    width: 44px; height: 44px; min-width: 44px;
+    border: none; background: #e07a30; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; flex-shrink: 0;
+  }
+  #send-btn svg { width: 22px; height: 22px; fill: white; }
+</style>
+</head>
+<body>
+
+<div id="particles-js"></div>
+
+<div id="app">
+  <div onclick="location.href='https://www.instagram.com/jejukmg/'"id="header-title">🍊미깡이🍊</div>
+
+  <div id="slider-container">
+    <div id="slider-bar">
+      <div class="sticker-box" draggable="true" data-src="/sticker/sticker1.png"><img src="/sticker/sticker1.png" alt="sticker"></div>
+      <div class="sticker-box" draggable="true" data-src="/sticker/sticker2.png"><img src="/sticker/sticker2.png" alt="sticker"></div>
+      <div class="sticker-box" draggable="true" data-src="/sticker/sticker3.png"><img src="/sticker/sticker3.png" alt="sticker"></div>
+      <div class="sticker-box" draggable="true" data-src="/sticker/sticker4.png"><img src="/sticker/sticker4.png" alt="sticker"></div>
+      <div class="sticker-box" draggable="true" data-src="/sticker/sticker5.png"><img src="/sticker/sticker5.png" alt="sticker"></div>
+    </div>
+    <div id="toggle-slider-btn" aria-label="스티커 목록 토글">
+      <svg viewBox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
+    </div>
+  </div>
+
+  <div id="content">
+    <video id="dog-video" preload="auto" playsinline webkit-playsinline muted style="display:none">
+      <source src="/video/comp_comp.mp4" type="video/mp4">
+    </video>
+    <video id="dog-video-back" preload="auto" playsinline webkit-playsinline muted style="display:none">
+      <source src="/video/comp_back.mp4" type="video/mp4">
+    </video>
+    <canvas id="dog-canvas"></canvas>
+    <span id="neh-text">네.. ㅎㅎ</span>
+  </div>
+  <div id="input-bar">
+    <input type="text" id="text-input" placeholder="미깡이에게 인삿말을 건네보세요..." autocomplete="off">
+    <button id="send-btn" aria-label="전송">
+      <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+    </button>
+  </div>
+  <div id="inputsub">made by <a href="https://github.com/thdcogns" target="_blank">@thdcogns</a></div>
+</div>
+
+<script>
+const videoComp = document.getElementById('dog-video');
+const videoBack = document.getElementById('dog-video-back');
+const canvas    = document.getElementById('dog-canvas');
+const neh       = document.getElementById('neh-text');
+const sendBtn   = document.getElementById('send-btn');
+const input     = document.getElementById('text-input');
+const inputBar  = document.getElementById('input-bar');
+const contentArea = document.getElementById('content');
+
+const sliderContainer = document.getElementById('slider-container');
+const toggleSliderBtn = document.getElementById('toggle-slider-btn');
+
+const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+
+const vs = `
+  attribute vec2 a_pos;
+  attribute vec2 a_uv;
+  varying vec2 v_uv;
+  void main() {
+    gl_Position = vec4(a_pos, 0.0, 1.0);
+    v_uv = a_uv;
+  }
+`;
+
+const fs = `
+  precision mediump float;
+  uniform sampler2D u_tex;
+  varying vec2 v_uv;
+  void main() {
+    float scale = 0.94; 
+    float offset = (1.0 - scale) * 0.5;
+    float correctedX = v_uv.x * scale + offset;
+    
+    float eps = 1.5 / 1920.0;
+    
+    float rgbX = clamp(correctedX * 0.5, eps, 0.5 - eps);
+    float alphaX = clamp(0.5 + correctedX * 0.5, 0.5 + eps, 1.0 - eps);
+    
+    vec4 rgb = texture2D(u_tex, vec2(rgbX, v_uv.y));
+    vec4 matte = texture2D(u_tex, vec2(alphaX, v_uv.y));
+    
+    if (correctedX < 0.0 || correctedX > 1.0) {
+      gl_FragColor = vec4(0.0);
+    } else {
+      gl_FragColor = vec4(rgb.rgb, matte.r);
+    }
+  }
+`;
+
+function makeShader(type, src) {
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  return s;
+}
+const prog = gl.createProgram();
+gl.attachShader(prog, makeShader(gl.VERTEX_SHADER, vs));
+gl.attachShader(prog, makeShader(gl.FRAGMENT_SHADER, fs));
+gl.linkProgram(prog);
+gl.useProgram(prog);
+
+const buf = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+  -1,-1, 0,1,
+   1,-1, 1,1,
+  -1, 1, 0,0,
+   1, 1, 1,0,
+]), gl.STATIC_DRAW);
+
+const aPos = gl.getAttribLocation(prog, 'a_pos');
+const aUV  = gl.getAttribLocation(prog, 'a_uv');
+gl.enableVertexAttribArray(aPos);
+gl.enableVertexAttribArray(aUV);
+gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 16, 0);
+gl.vertexAttribPointer(aUV,  2, gl.FLOAT, false, 16, 8);
+
+const tex = gl.createTexture();
+gl.bindTexture(gl.TEXTURE_2D, tex);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+
+gl.enable(gl.BLEND);
+gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+let activeVideo = videoComp;
+
+function resizeCanvas(vid) {
+  const aspect = (vid.videoWidth / 2) / vid.videoHeight || (1244 / 1664);
+  const h = canvas.clientHeight;
+  const w = Math.round(h * aspect);
+  if (canvas.width !== w || canvas.height !== h) {
+    canvas.width  = w;
+    canvas.height = h;
+    gl.viewport(0, 0, w, h);
+  }
+}
+
+function renderFrame() {
+  if (activeVideo.readyState < 2) return;
+  resizeCanvas(activeVideo);
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, activeVideo);
+  gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+}
+
+function renderLoop() {
+  renderFrame();
+  requestAnimationFrame(renderLoop);
+}
+renderLoop();
+
+let state = 'idle';
+
+videoComp.addEventListener('loadedmetadata', () => {
+  videoComp.currentTime = 0.001;
+});
+videoBack.addEventListener('loadedmetadata', () => {
+  videoBack.currentTime = 0.001;
+});
+
+videoComp.addEventListener('ended', () => {
+  if (state !== 'forward') return;
+  state = 'back';
+  activeVideo = videoBack;
+  videoBack.currentTime = 0;
+  videoBack.play().catch(() => {});
+});
+
+videoBack.addEventListener('ended', () => {
+  if (state !== 'back') return;
+  state = 'idle';
+  videoBack.pause();
+  videoComp.currentTime = 0.001;
+  activeVideo = videoComp;
+});
+
+// ── 전송 처리 ─────────────────────────────────────────────
+function triggerPlay(msg) {
+  if (state !== 'idle') return;
+
+  const trimmed = msg.trim();
+  let replyText = '';
+
+  if (trimmed === '안녕하세요' || trimmed === '안녕' || trimmed === 'ㅎㅇ') {
+    replyText = '네.. ㅎㅎ 안녕하세요';
+  } else {
+    const randomReplies = [
+      '네 ㅎㅎ..'
+    ];
+    const randomIndex = Math.floor(Math.random() * randomReplies.length);
+    replyText = randomReplies[randomIndex];
+  }
+
+  neh.textContent = replyText;
+
+  state = 'forward';
+  activeVideo = videoComp;
+  videoComp.currentTime = 0;
+  videoComp.play().catch(() => {});
+
+  setTimeout(() => {
+    neh.style.opacity = '1';
+    setTimeout(() => { neh.style.opacity = '0'; }, 4000);
+  }, 1300);
+}
+
+function onSend() {
+  const msg = input.value;
+  if (!msg.trim()) return;
+  input.value = '';
+  triggerPlay(msg);
+}
+
+sendBtn.addEventListener('click', onSend);
+input.addEventListener('keydown', e => { if (e.key === 'Enter') onSend(); });
+
+if (window.visualViewport) {
+  const vv = window.visualViewport;
+  
+  function onVVResize() {
+    // 키보드가 올라오면 visualViewport의 높이가 줄어듭니다.
+    // 전체 화면 높이에서 줄어든 뷰포트 높이와 상단 오프셋을 빼서 실제 키보드 위치를 계산합니다.
+    const keyboardHeight = window.innerHeight - vv.height;
+    
+    if (keyboardHeight > 60) {
+      // 키패드가 올라왔을 때: 입력바를 뷰포트 바로 위로 밀어올림
+      inputBar.style.position = 'fixed';
+      inputBar.style.bottom = '0px';
+      // transform 대신 전체 app 레이아웃이나 bottom 조절로 완벽하게 키보드 위에 밀착시킵니다.
+      inputBar.style.transform = `translateY(-${keyboardHeight - vv.offsetTop}px)`;
+    } else {
+      // 키패드가 내려갔을 때: 원래 위치로 리셋
+      inputBar.style.position = 'relative';
+      inputBar.style.transform = '';
+    }
+    
+    // 화면 스크롤이 비정상적으로 튀는 현상 방지
+    window.scrollTo(0, 0);
+  }
+
+  // 포커스 되었을 때 화면이 부드럽게 따라 올라가도록 이벤트를 묶어줍니다.
+  input.addEventListener('focus', () => {
+    setTimeout(onVVResize, 100); // 키패드가 완전히 올라오는 시간을 벌어줌
+  });
+  
+  input.addEventListener('blur', () => {
+    inputBar.style.transform = '';
+  });
+
+  vv.addEventListener('resize', onVVResize);
+  vv.addEventListener('scroll', onVVResize);
+}
+
+// ── 드래그 앤 드롭 및 크기조절 시스템 ───────────────────
+let draggedSrc = null;
+
+const stickerBoxes = document.querySelectorAll('.sticker-box');
+stickerBoxes.forEach(box => {
+  box.addEventListener('dragstart', (e) => {
+    draggedSrc = box.getAttribute('data-src');
+  });
+});
+
+contentArea.addEventListener('dragover', (e) => {
+  e.preventDefault();
+});
+
+contentArea.addEventListener('drop', (e) => {
+  e.preventDefault();
+  if (!draggedSrc) return;
+
+  const rect = contentArea.getBoundingClientRect();
+  const x = e.clientX - rect.left - 32;
+  const y = e.clientY - rect.top - 32;
+
+  createSticker(draggedSrc, x, y);
+  draggedSrc = null;
+});
+
+stickerBoxes.forEach(box => {
+  let touchStartX = 0;
+  let touchStartY = 0;
+
+  box.addEventListener('touchstart', (e) => {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  box.addEventListener('touchend', (e) => {
+    const touchEndX = e.changedTouches[0].clientX;
+    const touchEndY = e.changedTouches[0].clientY;
+
+    const distX = Math.abs(touchEndX - touchStartX);
+    const distY = Math.abs(touchEndY - touchStartY);
+
+    if (distX > 8 || distY > 8) {
+      return; 
+    }
+
+    const src = box.getAttribute('data-src');
+    const rect = contentArea.getBoundingClientRect();
+    const x = rect.width / 2 - 32 + (Math.random() * 40 - 20);
+    const y = rect.height / 3 - 32 + (Math.random() * 40 - 20);
+    createSticker(src, x, y);
+  });
+});
+
+contentArea.addEventListener('mousedown', (e) => {
+  if (e.target === contentArea || e.target === canvas) {
+    clearActiveStickers();
+  }
+});
+contentArea.addEventListener('touchstart', (e) => {
+  if (e.target === contentArea || e.target === canvas) {
+    clearActiveStickers();
+  }
+}, { passive: true });
+
+function clearActiveStickers() {
+  document.querySelectorAll('.placed-sticker.active').forEach(st => {
+    st.classList.remove('active');
+  });
+}
+
+function createSticker(src, left, top) {
+  clearActiveStickers();
+
+  const sticker = document.createElement('div');
+  sticker.classList.add('placed-sticker', 'active'); 
+  
+  const img = document.createElement('img');
+  img.src = src;
+  sticker.appendChild(img);
+
+  const handle = document.createElement('div');
+  handle.classList.add('resize-handle');
+  sticker.appendChild(handle);
+
+  sticker.style.left = `${left}px`;
+  sticker.style.top = `${top}px`;
+
+  let isMoving = false;
+  let isResizing = false;
+  
+  let startX = 0, startY = 0;
+  let startWidth = 0, startHeight = 0;
+  let startLeft = 0, startTop = 0;
+  
+  let currentRotation = 0;
+  let startAngle = 0;
+  let centerX = 0, centerY = 0;
+
+  function startDrag(e) {
+    if (e.target === handle) return;
+    
+    clearActiveStickers();
+    sticker.classList.add('active');
+
+    isMoving = true;
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    
+    startX = clientX - sticker.offsetLeft;
+    startY = clientY - sticker.offsetTop;
+  }
+
+  function startResize(e) {
+    e.stopPropagation(); 
+    isResizing = true;
+    
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    
+    startX = clientX;
+    startY = clientY;
+    startWidth = sticker.offsetWidth;
+    startHeight = sticker.offsetHeight;
+    startLeft = sticker.offsetLeft;
+    startTop = sticker.offsetTop;
+
+    const rect = contentArea.getBoundingClientRect();
+    centerX = rect.left + startLeft + (startWidth / 2);
+    centerY = rect.top + startTop + (startHeight / 2);
+
+    startAngle = Math.atan2(clientY - centerY, clientX - centerX);
+  }
+
+  function globalMove(e) {
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+    if (isMoving) {
+      let nextX = clientX - startX;
+      let nextY = clientY - startY;
+
+      const rect = contentArea.getBoundingClientRect();
+      if (nextX < -15) nextX = -15;
+      if (nextX > rect.width - 20) nextX = rect.width - 20;
+      if (nextY < -15) nextY = -15;
+      if (nextY > rect.height - 20) nextY = rect.height - 20;
+
+      sticker.style.left = `${nextX}px`;
+      sticker.style.top = `${nextY}px`;
+    } 
+    else if (isResizing) {
+      const deltaX = clientX - startX;
+      const deltaY = clientY - startY;
+      const maxDelta = Math.abs(deltaX) > Math.abs(deltaY) ? deltaX : deltaY;
+      
+      const nextSize = Math.max(35, startWidth + maxDelta);
+      const sizeDiff = nextSize - startWidth;
+
+      sticker.style.width = `${nextSize}px`;
+      sticker.style.height = `${nextSize}px`;
+      
+      sticker.style.left = `${startLeft - (sizeDiff / 2)}px`;
+      sticker.style.top = `${startTop - (sizeDiff / 2)}px`;
+
+      const currentAngle = Math.atan2(clientY - centerY, clientX - centerX);
+      const angleDiff = currentAngle - startAngle;
+      const deg = angleDiff * (180 / Math.PI);
+      
+      const finalDeg = currentRotation + deg;
+      sticker.style.transform = `rotate(${finalDeg}deg)`;
+    }
+  }
+
+  function globalStop() {
+    if (isResizing) {
+      const transformStr = sticker.style.transform;
+      const match = transformStr.match(/rotate\(([-\d.]+)deg\)/);
+      if (match) {
+        currentRotation = parseFloat(match[1]);
+      }
+    }
+    isMoving = false;
+    isResizing = false;
+  }
+
+  sticker.addEventListener('mousedown', startDrag);
+  sticker.addEventListener('touchstart', startDrag, { passive: true });
+
+  handle.addEventListener('mousedown', startResize);
+  handle.addEventListener('touchstart', startResize, { passive: false });
+
+  document.addEventListener('mousemove', globalMove);
+  document.addEventListener('touchmove', globalMove, { passive: false });
+  document.addEventListener('mouseup', globalStop);
+  document.addEventListener('touchend', globalStop);
+
+  let lastTap = 0;
+  sticker.addEventListener('click', (e) => {
+    if (e.target === handle) return;
+    const now = Date.now();
+    if (now - lastTap < 300) {
+      sticker.remove();
+    }
+    lastTap = now;
+  });
+
+  contentArea.appendChild(sticker);
+}
+
+toggleSliderBtn.addEventListener('click', () => {
+  sliderContainer.classList.toggle('closed');
+});
+
+// ── [추가] particles.js 초기화 및 설정 ───────────────────
+/* 💡 중요: 현재 업로드하신 감귤 이미지의 파일명을 확인하시고, 
+  아래 'image' -> 'src' 부분의 주소("image_8d17fa.png")를 프로젝트 환경에 맞게 매칭해주세요.
+*/
+particlesJS("particles-js", {
+  "particles": {
+    "number": {
+      "value": 15, // 화면에 둥둥 떠다닐 감귤의 총 개수
+      "density": { "enable": true, "value_area": 800 }
+    },
+    "shape": {
+      "type": "image", // 도형 대신 커스텀 이미지 사용
+      "image": {
+        "src": "image_8d17fa.png", // [여기를 실제 감귤 이미지 경로로 지정하세요]
+        "width": 100,
+        "height": 100
+      }
+    },
+    "opacity": {
+      "value": 1, // 요청하신 40% 투명도 고정
+      "random": false,
+      "anim": { "enable": false }
+    },
+    "size": {
+      "value": 20, // 감귤 스티커의 기본 크기 (조그맣게 설정)
+      "random": true, // 약간의 크기 다양성 부여
+      "anim": { "enable": false }
+    },
+    "line_linked": {
+      "enable": false // 감귤끼리 실선으로 이어지지 않도록 방지
+    },
+    "move": {
+      "enable": true,
+      "speed": 1.2, // 잔잔하고 부드럽게 움직이는 속도
+      "direction": "none",
+      "random": true,
+      "straight": false,
+      "out_mode": "out", // 화면 밖으로 나가면 반대편에서 재생성
+      "bounce": false
+    }
+  },
+  "interactivity": {
+    "detect_on": "canvas",
+    "events": {
+      "onhover": { "enable": false },
+      "onclick": { "enable": false },
+      "resize": true
+    }
+  },
+  "retina_detect": true
+});
+</script>
+</body>
+</html>
